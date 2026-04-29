@@ -7,16 +7,20 @@ qt_standard_project_setup()
 
 qt_add_executable(testTask
     WIN32 MACOSX_BUNDLE
-    main.cpp
-    mainwindow.cpp
-    mainwindow.h
-    mainwindow.ui
-    settings.h
-    fileprocessor.h fileprocessor.cpp
-    fileworker.h fileworker.cpp
-    README.md
-    .gitignore
+
+    src/main.cpp
+    src/mainwindow.cpp
+    src/fileprocessor.cpp
+    src/fileworker.cpp
+    src/mainwindow.ui
+
+    include/mainwindow.h
+    include/fileprocessor.h
+    include/fileworker.h
+    include/settings.h
 )
+
+target_include_directories(testTask PRIVATE include)
 
 target_link_libraries(testTask
     PRIVATE
